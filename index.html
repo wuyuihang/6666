@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2023级十五班 | 毕业纪念</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "微软雅黑", sans-serif;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(10px);
+            z-index: 999;
+            transition: 0.4s ease;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .nav-list a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 35px;
+            font-size: 15px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .nav-list a:hover {
+            color: #4fa3ff;
+        }
+
+        .nav-list a::after{
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4fa3ff;
+            transition: 0.3s;
+        }
+        .nav-list a:hover::after{
+            width: 100%;
+        }
+
+        .section {
+            min-height: 100vh;
+            width: 100%;
+            padding: 80px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(80px) scale(0.95);
+            transition: 0.8s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 文字底色框 + 滚动入场动态荧光效果 */
+        .text-bg-box{
+            background: rgba(79, 163, 255, 0.15);
+            padding: 40px 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(79, 163, 255, 0.25);
+            /* 初始微弱光影 */
+            box-shadow: 0 0 25px rgba(79, 163, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.6s ease;
+            outline: none;
+        }
+        /* 划入板块后高亮荧光效果，多层光晕更有视觉感 */
+        .section.show .text-bg-box {
+            box-shadow: 
+                0 0 10px rgba(79, 163, 255, 0.4),
+                0 0 25px rgba(79, 163, 255, 0.25),
+                0 0 40px rgba(79, 163, 255, 0.15);
+            border-color: rgba(79, 163, 255, 0.5);
+        }
+
+        .welcome-first{
+            background: linear-gradient(135deg,#000,#102848);
+            animation: bgMove 12s ease infinite alternate;
+            flex-direction: column;
+            text-align: center;
+        }
+        .welcome-text{
+            font-size: 28px;
+            color: #74b9ff;
+            letter-spacing: 3px;
+            line-height: 1.8;
+        }
+
+        @keyframes bgMove {
+            0%{background: linear-gradient(135deg,#000,#102848);}
+            100%{background: linear-gradient(135deg,#051020,#204b87);}
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            z-index: 2;
+        }
+        .hero .text-bg-box{
+            padding: 50px 40px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            font-weight: 600;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.2s;
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: #a8c8f0;
+            margin: 18px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .slogan {
+            font-size: 26px;
+            color: #4fa3ff;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        .down-btn {
+            margin-top: 60px;
+            font-size: 30px;
+            color: #fff;
+            opacity: 0.7;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%,100%{transform: translateY(0);}
+            50%{transform: translateY(12px);}
+        }
+
+        .text-box {
+            max-width: 650px;
+            text-align:center;
+        }
+
+        .text-box h2 {
+            font-size: 42px;
+            margin-bottom: 25px;
+            color: #fff;
+            position: relative;
+            display: inline-block;
+        }
+        .text-box h2::after{
+            content: '';
+            width: 60%;
+            height: 3px;
+            background: #4fa3ff;
+            position: absolute;
+            left: 20%;
+            bottom: -8px;
+            border-radius: 2px;
+        }
+
+        .text-box p {
+            font-size: 17px;
+            color: #b0c4de;
+            line-height: 2;
+        }
+
+        .tip-popup{
+            display: none;
+            margin: 0 auto 20px;
+            padding: 12px 20px;
+            background: #2978d1;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .btn-group{
+            margin-top: 35px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .inter-btn{
+            padding: 12px 28px;
+            border: 1px solid #4fa3ff;
+            border-radius: 50px;
+            background: transparent;
+            color: #4fa3ff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .inter-btn:hover{
+            background: #4fa3ff;
+            color: #000;
+            box-shadow: 0 0 15px #4fa3ff;
+        }
+
+        .teacher-sec{
+            background: #0a1a33;
+            flex-direction: column;
+            text-align: center;
+        }
+        .teacher-list{
+            margin-top: 30px;
+            font-size: 18px;
+            color: #cce0ff;
+            line-height: 2.5;
+        }
+
+        .game-sec{
+            background:#081424;
+            flex-direction:column;
+            text-align:center;
+        }
+        .game-content{
+            margin-top:40px;
+        }
+        .game-item{
+            font-size:20px;
+            color:#fff;
+            margin:20px 0;
+            line-height: 1.6;
+        }
+
+        .sec1 {background: #050a18;}
+        .sec2 {background: #071022;}
+        .sec3 {background: #09152b;}
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: #000;
+            color: #777;
+            font-size: 15px;
+            position: relative;
+            z-index: 2;
+            line-height: 1.8;
+        }
+
+        .type-cursor {
+            display: inline-block;
+            width: 4px;
+            height: 50px;
+            background: #4fa3ff;
+            margin-left: 6px;
+            animation: blink 0.8s infinite;
+            vertical-align: middle;
+        }
+        @keyframes blink {
+            0%,100% {opacity: 1;}
+            50% {opacity: 0;}
+        }
+
+        @keyframes pageLoad {
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+        body{
+            animation: pageLoad 1.2s ease;
+        }
+
+        @media (max-width: 900px){
+            .section{
+                padding:60px 20px;
+            }
+            .hero h1{
+                font-size:40px;
+            }
+            .welcome-text{
+                font-size:22px;
+            }
+            .nav-list a{
+                margin-left:8px;
+                font-size:13px;
+            }
+            .text-bg-box{
+                padding:25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav>
+    <div class="logo">2023级十五班</div>
+    <div class="nav-list">
+        <a href="#welcome">欢迎首页</a>
+        <a href="#home">主页标题</a>
+        <a href="#memo">青春回忆</a>
+        <a href="#class">班级时光</a>
+        <a href="#teacher">感恩师长</a>
+        <a href="#game">游戏祝福</a>
+        <a href="#future">奔赴未来</a>
+    </div>
+</nav>
+
+<section class="section welcome-first" id="welcome">
+    <div class="text-bg-box">
+        <div class="welcome-text">
+            欢迎观看我做的网站，三克油歪瑞妈吃🤓🤓🤓
+        </div>
+        <div class="btn-group">
+            <a href="#home" class="inter-btn">开启浏览</a>
+        </div>
+    </div>
+    <a href="#home" class="down-btn">↓</a>
+</section>
+
+<section class="hero" id="home">
+    <div class="text-bg-box">
+        <h1><span id="typeTitle"></span><span class="type-cursor"></span></h1>
+        <p>三年青春，转瞬落幕，不负相遇，不负韶华</p>
+        <div class="slogan">努力成就一切</div>
+    </div>
+    <a href="#memo" class="down-btn">↓</a>
+</section>
+
+<section class="section sec1" id="memo">
+    <div class="text-box text-bg-box">
+        <h2>青春回忆</h2>
+        <p>三年朝夕相伴，从懵懂相识到并肩成长。教室里的读书声、操场上的欢笑、课间的打闹，都是我们最珍贵的独家记忆。</p>
+        <p>时光匆匆，毕业不是结束，而是新旅程的开始。那些一起奋斗的日子，终将成为心底最温暖的珍藏。</p>
+    </div>
+</section>
+
+<section class="section sec2" id="class">
+    <div class="text-box text-bg-box">
+        <h2>十五班时光</h2>
+        <p>我们来自四方，相聚十五班。班风向上，团结一心，我们始终牢记口号：努力成就一切。</p>
+        <p>一同熬过题海，一同追逐梦想，彼此鼓励，共同进步。这一个集体，是青春最好的归宿。</p>
+    </div>
+</section>
+
+<section class="section teacher-sec" id="teacher">
+    <div class="text-box text-bg-box">
+        <h2>感恩悉心教导</h2>
+        <p>三尺讲台育桃李，一支粉笔写春秋，由衷感谢所有恩师的陪伴与教诲</p>
+        <div class="teacher-list">
+            感谢语文老师<br>
+            感谢数学老师<br>
+            感谢英语老师<br>
+            感谢物理老师<br>
+            感谢化学老师<br>
+            感谢政治老师<br>
+            感谢历史老师<br>
+            感谢体育老师
+        </div>
+        <div id="teacherTip" class="tip-popup">感谢您们三年的教导和栽培❤️❤️❤️</div>
+        <div class="btn-group">
+            <button class="inter-btn" onclick="showTeacherTip()">致敬恩师</button>
+        </div>
+    </div>
+</section>
+
+<section class="section game-sec" id="game">
+    <div class="text-box text-bg-box">
+        <h2>游戏祝福 🎮</h2>
+        <p>祝大家游戏顺利，把把超神，天天开心！</p>
+        <div class="game-content">
+            <div class="game-item">三角洲、地铁逃生 天天百万撤离</div>
+            <div class="game-item">王者荣耀 把把顶级</div>
+            <div class="game-item">经典、超体 把把淘汰王</div>
+        </div>
+    </div>
+</section>
+
+<section class="section sec3" id="future">
+    <div class="text-box text-bg-box">
+        <h2>奔赴下一程山海</h2>
+        <p>毕业不说再见，少年永不散场。往后各自奔赴前路，愿我们依旧心怀热爱，带着十五班的韧劲勇往直前。</p>
+        <p>以努力为帆，以梦想为桨，前程似锦，未来可期。愿顶峰相见，岁岁平安。</p>
+        <div class="btn-group">
+            <button class="inter-btn" onclick="window.scrollTo(0,0)">返回顶部</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    2026 2023级十五班 毕业纪念 | 愿此去繁花似锦，再相逢依旧如故
+    <br>
+    吴彦祖 © 2026 版权所有
+</footer>
+
+<script>
+function showTeacherTip(){
+    const tip = document.getElementById('teacherTip');
+    tip.style.display = tip.style.display === 'block' ? 'none' : 'block';
+}
+
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll',()=>{
+    sections.forEach(item=>{
+        let top = item.getBoundingClientRect().top;
+        if(top < window.innerHeight * 0.8){
+            item.classList.add('show');
+        }
+    })
+})
+
+const titleText = "2023级十五班 · 毕业季";
+const titleDom = document.getElementById("typeTitle");
+let titleIndex = 0;
+function typeWrite(){
+    if(titleIndex < titleText.length){
+        titleDom.innerHTML += titleText.charAt(titleIndex);
+        titleIndex++;
+        setTimeout(typeWrite,130);
+    }
+}
+typeWrite();
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+let canvasW = canvas.width = window.innerWidth;
+let canvasH = canvas.height = window.innerHeight;
+
+let particleList = [];
+class Particle {
+    constructor(){
+        this.x = Math.random() * canvasW;
+        this.y = Math.random() * canvasH;
+        this.radius = Math.random() * 2.5 + 0.8;
+        this.speedX = Math.random() * 0.4 - 0.2;
+        this.speedY = Math.random() * 0.4 - 0.2;
+        this.color = "rgba(79, 163, 255, 0.55)";
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if(this.x < 0 || this.x > canvasW) this.speedX *= -1;
+        if(this.y < 0 || this.y > canvasH) this.speedY *= -1;
+    }
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+}
+
+for(let i = 0; i < 150; i++){
+    particleList.push(new Particle());
+}
+
+function drawParticles(){
+    ctx.clearRect(0, 0, canvasW, canvasH);
+    particleList.forEach(p=>{
+        p.update();
+        p.draw();
+    })
+    requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+window.addEventListener("resize",()=>{
+    canvasW = canvas.width = window.innerWidth;
+    canvasH = canvas.height = window.innerHeight;
+})
+</script>
+
+</body>
+</html>
